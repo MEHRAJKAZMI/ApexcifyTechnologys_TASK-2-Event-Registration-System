@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Registration Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+    <div class="grain"></div>
+
+    <header class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Event Registration Studio</p>
+        <h1>Use the backend without memorizing routes.</h1>
+        <p class="hero-text">
+          Sign in, inspect events, register with one click, and manage your
+          bookings from a visual dashboard.
+        </p>
+
+        <div class="hero-actions">
+          <button class="ghost-button" id="demo-attendee-button" type="button">
+            Try Demo Attendee
+          </button>
+          <button class="ghost-button" id="demo-organizer-button" type="button">
+            Try Demo Organizer
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-guide reveal delay-1">
+        <div class="guide-card">
+          <span>1</span>
+          <div>
+            <h2>Pick a shortcut</h2>
+            <p>Use the demo accounts or create your own profile.</p>
+          </div>
+        </div>
+        <div class="guide-card">
+          <span>2</span>
+          <div>
+            <h2>Browse events</h2>
+            <p>Click any card to see details before registering.</p>
+          </div>
+        </div>
+        <div class="guide-card">
+          <span>3</span>
+          <div>
+            <h2>Manage everything</h2>
+            <p>Your registrations and organizer tools stay on one screen.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel session-panel reveal delay-2">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Session</p>
+            <h2>Your access</h2>
+          </div>
+          <span class="status-pill" id="session-state">Signed out</span>
+        </div>
+
+        <div class="session-card" id="current-user-card">
+          <h3>Not logged in yet</h3>
+          <p>
+            Use a demo login or sign up below. The attendee flow is the fastest
+            way to try registrations.
+          </p>
+        </div>
+
+        <div class="session-actions">
+          <button class="secondary-button hidden" id="logout-button" type="button">
+            Log out
+          </button>
+        </div>
+
+        <div class="auth-grid">
+          <form class="mini-form" id="login-form">
+            <div class="form-title">
+              <h3>Log in</h3>
+              <p>Use an existing account.</p>
+            </div>
+
+            <label>
+              <span>Email</span>
+              <input id="login-email" name="email" type="email" required />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                required
+              />
+            </label>
+
+            <button class="primary-button" type="submit">Log In</button>
+          </form>
+
+          <form class="mini-form" id="signup-form">
+            <div class="form-title">
+              <h3>Sign up</h3>
+              <p>Create an attendee or organizer account.</p>
+            </div>
+
+            <label>
+              <span>Name</span>
+              <input id="signup-name" name="name" type="text" required />
+            </label>
+
+            <label>
+              <span>Email</span>
+              <input id="signup-email" name="email" type="email" required />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input
+                id="signup-password"
+                name="password"
+                type="password"
+                minlength="8"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Role</span>
+              <select id="signup-role" name="role">
+                <option value="attendee">Attendee</option>
+                <option value="organizer">Organizer</option>
+              </select>
+            </label>
+
+            <button class="primary-button" type="submit">Create Account</button>
+          </form>
+        </div>
+
+        <div class="demo-strip">
+          <div>
+            <p class="panel-kicker">Demo Credentials</p>
+            <p class="demo-copy">Attendee: attendee@example.com / Attendee123!</p>
+            <p class="demo-copy">
+              Organizer: organizer@example.com / Organizer123!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel detail-panel reveal delay-3">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Focus View</p>
+            <h2>Selected event</h2>
+          </div>
+          <span class="status-pill" id="selected-event-meta">No event selected</span>
+        </div>
+
+        <div id="event-detail" class="detail-card"></div>
+
+        <form class="mini-form compact-form" id="registration-form">
+          <div class="form-title">
+            <h3>Register for this event</h3>
+            <p>Add an optional note and submit.</p>
+          </div>
+
+          <label>
+            <span>Notes</span>
+            <textarea
+              id="registration-notes"
+              name="notes"
+              rows="3"
+              placeholder="For example: I am interested in the API session."
+            ></textarea>
+          </label>
+
+          <button class="primary-button" id="register-button" type="submit">
+            Register
+          </button>
+        </form>
+      </section>
+
+      <section class="panel events-panel reveal delay-2">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Events</p>
+            <h2>Available sessions</h2>
+          </div>
+          <button class="secondary-button" id="refresh-events-button" type="button">
+            Refresh
+          </button>
+        </div>
+
+        <div class="events-grid" id="events-grid"></div>
+      </section>
+
+      <section class="panel registrations-panel reveal delay-3">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">My registrations</p>
+            <h2>What you booked</h2>
+          </div>
+          <span class="status-pill" id="registration-count">0 items</span>
+        </div>
+
+        <div class="stack-list" id="registrations-list"></div>
+      </section>
+
+      <section class="panel organizer-panel reveal delay-4 hidden" id="organizer-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Organizer studio</p>
+            <h2>Create or edit an event</h2>
+          </div>
+          <span class="status-pill" id="organizer-mode">Create mode</span>
+        </div>
+
+        <form class="organizer-form" id="organizer-form">
+          <input id="organizer-event-id" type="hidden" />
+
+          <label>
+            <span>Title</span>
+            <input id="organizer-title" type="text" required />
+          </label>
+
+          <label>
+            <span>Description</span>
+            <textarea id="organizer-description" rows="4" required></textarea>
+          </label>
+
+          <div class="split-fields">
+            <label>
+              <span>Location</span>
+              <input id="organizer-location" type="text" required />
+            </label>
+
+            <label>
+              <span>Capacity</span>
+              <input id="organizer-capacity" type="number" min="1" required />
+            </label>
+          </div>
+
+          <div class="split-fields">
+            <label>
+              <span>Starts at</span>
+              <input id="organizer-starts-at" type="datetime-local" required />
+            </label>
+
+            <label>
+              <span>Ends at</span>
+              <input id="organizer-ends-at" type="datetime-local" required />
+            </label>
+          </div>
+
+          <div class="session-actions">
+            <button class="primary-button" id="organizer-submit" type="submit">
+              Save Event
+            </button>
+            <button class="secondary-button" id="organizer-reset" type="button">
+              Clear Form
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+
+> backend-task-2@1.0.0 start
+> node src/server.js
+
+Event registration API listening on port 3000
